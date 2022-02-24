@@ -1,1 +1,1 @@
-Welcome to the oxide.ts wiki!
+Welcome to the oxide.ts Wiki. Check out the [[Suggestions]].
