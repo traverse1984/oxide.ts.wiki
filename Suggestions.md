@@ -38,7 +38,7 @@ Option.safe = <T, A extends any[]>(
 From u/OdderG
 > Can you add a kind of unwrap function that when called on Err, it will throw the contained Error instead of Failed to unwrap Result (found Err)?
 
-This idea is interesting, but the issue is that we would want the function to behave differently depending on the contained type. `Result<_, string>` should `throw new Error(<string>)`, but we'd probably prefer Result<_, Error> to `throw <Error>`. This leads to questions about other `E` types and what we want to throw in each case. My gut feeling is that this is bloat, but I also think it's something I would end up using if it were there. So a couple of ideas:
+This idea is interesting, but the issue is that we would want the function to behave differently depending on the contained type. `Result<_, string>` should `throw new Error(<string>)`, but we'd probably prefer `Result<_, Error>` to `throw <Error>`. This leads to questions about other `E` types and what we want to throw in each case. My gut feeling is that this is bloat, but I also think it's something I would end up using if it were there. So a couple of ideas:
 
 ### Concept
 
