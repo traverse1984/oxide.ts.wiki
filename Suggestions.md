@@ -40,7 +40,7 @@ From u/OdderG
 
 This idea is interesting, but the issue is that we would want the function to behave differently depending on the contained type. `Result<_, string>` should `throw new Error(<string>)`, but we'd probably prefer Result<_, Error> to `throw <Error>`. This leads to questions about other `E` types and what we want to throw in each case. My gut feeling is that this is bloat, but I also think it's something I would end up using if it were there. So a couple of ideas:
 
-### Idea 1
+### Concept
 
 Method has special handling cases for `string` and `Error` types:
 
