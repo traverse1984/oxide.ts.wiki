@@ -1,5 +1,17 @@
 Suggestions from the TypeScript and Rust communities on Reddit.
 
+## Do not expose both snake_case and camelCase API
+From TorbenKoehn
+> Why do you add snake_case and camelCase versions of each method? It's completely unneeded and just increases bloat and in some cases probably even memory footprint. There's no reason why you would keep the snake_case versions just because it comes from Rust. JS doesn't use snake_case style anywhere in the standard libraries
+
+I dispute any relevant memory footprint, but the more I think about this the more I think that Torben is right. Having two APIs exported by default is both more bloated and will make this harder to maintain. But... there is part of me that much prefers the snake_case names. I am still deciding what to do.
+
+## Move OptionExit to Symbol
+From Asha200
+> This [const OptionExit = Object.freeze(new GuardedOptionExit());] looks like the perfect use-case for a Symbol.
+
+Using a singleton class instance in this way was a way of keeping the guarded function implementations as similar as possible. But because of how it's constructed, they do end up being different and so perhaps a Symbol would make more sense.
+
 ## Utility function to safely run a block and return a Result
 From u/TMiguelT
 > I wonder if you could make a utility function that runs a given block of code in a try/catch, and therefore converts it to a Result. Then you could interop better with exception-throwing functions.
